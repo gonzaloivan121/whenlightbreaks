@@ -43,14 +43,6 @@ export interface Album {
     coverUrl: string;
 
     /**
-     * The URL for streaming the `Album`.
-     *
-     * @type {string}
-     * @memberof Album
-     */
-    albumUrls: Link[];
-
-    /**
      * The unique identifier of the `Artist` associated with the `Album`.
      *
      * @type {ArtistID}
