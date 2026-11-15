@@ -1,7 +1,7 @@
 <main class="stream-page" aria-label="Stream page">
     @if (hasAlbum()) {
         <div class="stream-links">
-            @for (link of album()!.albumUrls; track link.id) {
+            @for (link of links(); track link.id) {
                 <button-component
                     variant="dark"
                     size="large"

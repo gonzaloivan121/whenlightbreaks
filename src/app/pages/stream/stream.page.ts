@@ -1,10 +1,12 @@
 import { Component, computed, inject, resource } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 import { NgIcon } from '@ng-icons/core';
 
-import { ParseAlbumCode } from '@app/types/album.type';
+import { AlbumCode, ParseAlbumCode } from '@app/types/album.type';
 
 import { AlbumService } from '@services/album/album.service';
+import { AlbumLinkService } from '@services/album-link/album-link.service';
 import { AnalyticsService } from '@services/analytics/analytics.service';
 
 import { ButtonComponent } from '@components/button/button.component';
@@ -19,14 +21,28 @@ import { Link } from '@models/link.model';
 })
 export class StreamPage {
     private readonly albumService: AlbumService = inject(AlbumService);
+    private readonly albumLinkService: AlbumLinkService = inject(AlbumLinkService);
     private readonly analytics: AnalyticsService = inject(AnalyticsService);
+    private readonly route = inject(ActivatedRoute);
+
+    readonly albumCode: AlbumCode;
 
     albumResource = resource({
-        loader: () => this.albumService.GetAlbumByCode(ParseAlbumCode('pre-human-state')),
+        loader: () => this.albumService.GetAlbumByCode(this.albumCode),
     });
-
     hasAlbum = computed(() => this.albumResource.hasValue());
     album = computed(() => this.albumResource.value());
+
+    linksResource = resource({
+        loader: () => this.albumLinkService.GetLinksByAlbumId(this.album()!.id),
+    });
+    hasLinks = computed(() => this.linksResource.hasValue());
+    links = computed(() => this.linksResource.value());
+
+    constructor() {
+        const albumCode = this.route.snapshot.paramMap.get('code') ?? '';
+        this.albumCode = ParseAlbumCode(albumCode);
+    }
 
     OpenLink(link: Link): void {
         this.analytics.TrackEvent('open_stream_link', {

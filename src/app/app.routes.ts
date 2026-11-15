@@ -47,13 +47,11 @@ export const routes: Routes = [
         },
         component: PressKitPage,
     },
-
-    // Pre-Human State Single Page
     {
-        path: 'pre-human-state',
-        title: 'Pre-Human State',
+        path: 'stream/:code',
+        title: 'Stream',
         data: {
-            description: 'Stream the official single "Pre-Human State" by When Light Breaks.',
+            description: 'Stream the official discography of When Light Breaks.',
         },
         component: StreamPage,
     },
