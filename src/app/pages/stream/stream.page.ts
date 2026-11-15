@@ -28,13 +28,16 @@ export class StreamPage {
     readonly albumCode: AlbumCode;
 
     albumResource = resource({
-        loader: () => this.albumService.GetAlbumByCode(this.albumCode),
+        params: () => this.albumCode,
+        loader: ({ params: albumCode }) => this.albumService.GetAlbumByCode(albumCode),
     });
     hasAlbum = computed(() => this.albumResource.hasValue());
     album = computed(() => this.albumResource.value());
 
     linksResource = resource({
-        loader: () => this.albumLinkService.GetLinksByAlbumId(this.album()!.id),
+        params: () => this.album(),
+        loader: ({ params: album }) =>
+            album ? this.albumLinkService.GetLinksByAlbumId(album.id) : Promise.resolve([]),
     });
     hasLinks = computed(() => this.linksResource.hasValue());
     links = computed(() => this.linksResource.value());
