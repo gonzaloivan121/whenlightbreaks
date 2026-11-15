@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { StreamPage } from './stream.page';
 
 describe('StreamPage', () => {
@@ -8,6 +9,7 @@ describe('StreamPage', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [StreamPage],
+            providers: [provideRouter([])],
         }).compileComponents();
 
         fixture = TestBed.createComponent(StreamPage);

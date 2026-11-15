@@ -21,7 +21,6 @@ describe('AlbumComponent', () => {
             title: 'Test Album',
             code: ToAlbumCode('test-album'),
             coverUrl: 'https://example.com/cover.jpg',
-            albumUrls: [],
             artistId: ToArtistID(crypto.randomUUID()),
             createdAt: new Date(),
         } satisfies Album);
