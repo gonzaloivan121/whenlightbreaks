@@ -38,6 +38,13 @@ export class AlbumService {
                     createdAt: new Date(),
                 },
                 {
+                    id: ParseLinkID('3c6e557a-f424-4fa4-b752-62bf466707a5'),
+                    label: 'Behind the Scenes',
+                    icon: 'ionLogoYoutube',
+                    url: 'https://www.youtube.com/watch?v=t0PyXYCqibU',
+                    createdAt: new Date(),
+                },
+                {
                     id: ParseLinkID('cf7856e0-02be-46a3-9a1f-f10107f1201a'),
                     label: 'Spotify',
                     icon: 'simpleSpotify',
