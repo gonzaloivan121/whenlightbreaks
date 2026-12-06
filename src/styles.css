@@ -199,9 +199,9 @@
     --btn-outline-info-hover-fg: var(--btn-info-hover-border);
     --btn-outline-info-hover-border: var(--btn-info-hover-border);
 
-    --btn-outline-light-fg: var(--btn-light-fg);
+    --btn-outline-light-fg: var(--btn-light-border);
     --btn-outline-light-border: var(--btn-light-border);
-    --btn-outline-light-hover-fg: var(--btn-light-hover-fg);
+    --btn-outline-light-hover-fg: var(--btn-light-border);
     --btn-outline-light-hover-border: var(--btn-light-hover-border);
 
     --btn-outline-dark-fg: var(--btn-dark-border);

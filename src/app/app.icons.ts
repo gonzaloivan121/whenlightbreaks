@@ -12,6 +12,7 @@ import {
     ionDocumentText,
     ionEnterOutline,
     ionCalendarNumber,
+    ionChevronDown,
 
     // Social media logos
     ionLogoInstagram,
@@ -45,6 +46,7 @@ export const ionIcons = {
     ionDocumentText,
     ionEnterOutline,
     ionCalendarNumber,
+    ionChevronDown,
 
     // Social media logos
     ionLogoInstagram,

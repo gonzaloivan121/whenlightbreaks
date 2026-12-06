@@ -6,7 +6,9 @@
         <ng-content select="ng-icon"></ng-content>
     }
 
-    <span [class.icon-start]="isIconStart" [class.icon-end]="isIconEnd">{{ label() }}</span>
+    @if (label()) {
+        <span [class.icon-start]="isIconStart" [class.icon-end]="isIconEnd">{{ label() }}</span>
+    }
 
     @if (isIconEnd) {
         <ng-content select="ng-icon"></ng-content>
