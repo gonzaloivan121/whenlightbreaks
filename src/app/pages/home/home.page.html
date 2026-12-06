@@ -5,9 +5,13 @@
         [fullScreen]="true"
         videoSrc="assets/videos/hero.mp4"
         videoPoster="assets/images/hero.webp"
-    ></hero-component>
+    >
+        <hero-scroll-component (onScrollToNextSection)="ScrollToNextSection()"></hero-scroll-component>
+    </hero-component>
     
-    <youtube-section></youtube-section>
-    <spotify-section></spotify-section>
-    <about-section></about-section>
+    <div #nextSection>
+        <youtube-section></youtube-section>
+        <spotify-section></spotify-section>
+        <about-section></about-section>
+    </div>
 </main>

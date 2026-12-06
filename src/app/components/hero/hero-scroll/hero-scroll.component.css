@@ -1,0 +1,12 @@
+.hero-scroll {
+    height: 100dvh;
+    width: 100dvw;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    padding: 2em;
+
+    box-sizing: border-box;
+}

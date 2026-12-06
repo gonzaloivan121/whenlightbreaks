@@ -19,4 +19,20 @@ describe('HomePage', () => {
     it('should create', () => {
         expect(component).toBeTruthy();
     });
+
+    it('should smoothly scroll to the next section', () => {
+        const nextSection = (fixture.nativeElement as HTMLElement).querySelector('youtube-section')?.parentElement;
+        if (!nextSection) {
+            throw new Error('YouTube section should be rendered');
+        }
+
+        let scrollOptions: ScrollIntoViewOptions | undefined;
+        nextSection.scrollIntoView = (options?: ScrollIntoViewOptions) => {
+            scrollOptions = options;
+        };
+
+        component.ScrollToNextSection();
+
+        expect(scrollOptions).toEqual({ behavior: 'smooth', block: 'start' });
+    });
 });
